@@ -1,0 +1,58 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="initial-scale=1, width=device-width" />
+    <link rel="stylesheet" href="{% static 'css/index.css' %}" />
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Font Awesome 5 Brands:wght@400&display=swap"
+    />
+  </head>
+
+  <body>
+    <div class="signup-login">
+      <div><h1>Hello {{ user }}</h1></div>
+      <div class="signup-box1">
+        <div class="heading">Get things done</div>
+
+        <div><a class="anc" href="{% url 'signout' %}" class="sign">Logout</a></div>
+
+        <i class="fa-solid fa-right-from-bracket"></i>
+
+        
+        <form method="post">
+          {% csrf_token %}
+
+          <input
+            type="text"
+            class="inp"
+            name="title"
+            required
+            placeholder="Add today's task"
+            value="{{ obj.title }}"
+          />
+          <input type="submit" class="submit-button" value="Add Task" />
+        </form>
+
+        {% for todo in res %}
+        <div class="Todo">
+          <h5>{{todo.srno}}</h5>
+          <p>{{ todo.title }}</p>
+          <div>
+            <a class="anc" href="/edit_todo/{{todo.srno}}"<i class="fa-solid fa-pen-to-square"></i>>Edit</a>
+            <a class="anc" href="/delete_todo/{{todo.srno}}"<i class="fa-solid fa-trash"></i>>Delete</a>
+
+          </div>
+        </div>
+        {%endfor%}
+      </div>
+    </div>
+  </body>
+</html>
